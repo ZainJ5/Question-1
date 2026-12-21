@@ -24,6 +24,9 @@ jobs:
       - name: Build and test
         run: mvn -B clean package
 
+      - name: Code quality check (PMD)
+        run: mvn -B pmd:check
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:

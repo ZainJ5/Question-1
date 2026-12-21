@@ -7,7 +7,6 @@ import com.exam.processing.ExamProcessingService;
 import com.exam.processing.SubmissionQueue;
 import com.exam.result.AiAnswerEvaluator;
 import com.exam.result.GradeCalculator;
-import com.exam.result.Result;
 import com.exam.result.ResultRepository;
 import com.exam.result.ResultService;
 import com.exam.student.Student;
@@ -28,6 +27,7 @@ import java.util.concurrent.Executors;
 /**
  * Demo: many students submit their exams at the same time.
  */
+@SuppressWarnings("PMD.SystemPrintln") // console output is the purpose of this demo class
 public final class Main {
 
     private static final int STUDENTS = 20;
@@ -65,7 +65,7 @@ public final class Main {
         System.out.println();
         System.out.println("=== Sample results (JAVA-MID) ===");
         results.findAll().stream()
-                .filter(r -> r.examId().equals("JAVA-MID"))
+                .filter(r -> "JAVA-MID".equals(r.examId()))
                 .sorted((a, b) -> Integer.compare(Integer.parseInt(a.studentId().substring(1)),
                         Integer.parseInt(b.studentId().substring(1))))
                 .limit(6)
